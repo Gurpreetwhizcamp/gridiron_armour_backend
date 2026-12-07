@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Payment received</h2>
+<p>We received your payment of <strong>{{ order.total }} {{ order.currency|upper }}</strong> for order {{ order.order_number }}.</p>
+<p>Reference: {{ payment_reference }}</p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Order {{ order.order_number }} confirmed</h2>
+<p>Thank you, {{ order.customer_first_name }}! We received your order.</p>
+<table width="100%" cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
+  <tr style="background:#f3f4f6;"><th align="left">Item</th><th>Qty</th><th align="right">Total</th></tr>
+  {% for i in order.items %}
+  <tr><td>{{ i.name }}</td><td align="center">{{ i.quantity }}</td><td align="right">{{ i.line_total }} {{ order.currency|upper }}</td></tr>
+  {% endfor %}
+</table>
+<p>Subtotal: {{ order.subtotal }}<br>Discount: -{{ order.discount_total }}<br>Shipping: {{ order.shipping_total }}<br>Tax: {{ order.tax_total }}<br>
+<strong>Total: {{ order.total }} {{ order.currency|upper }}</strong></p>
+{% endblock %}

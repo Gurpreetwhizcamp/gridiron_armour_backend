@@ -1,0 +1,69 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="text-align:center;">
+
+    <div style="font-size:42px;margin-bottom:15px;">
+        &#9993;
+    </div>
+
+    <h2 style="margin:0 0 15px;color:#111827;
+               font-size:25px;">
+        <!-- Welcome to {{ store_name }}! --> GRIDIRON ARMOUR!
+    </h2>
+
+    <p style="color:#374151;font-size:15px;">
+        Hello <strong>{{ name }}</strong>,
+    </p>
+
+    <p style="color:#6b7280;font-size:15px;line-height:25px;">
+        Thank you for creating your account with
+        {{ store_name }}. We're excited to have you on our team!
+        Please verify your email address to activate your account.
+    </p>
+
+    <table role="presentation" align="center" cellpadding="0"
+           cellspacing="0" border="0" style="margin:28px auto;">
+        <tr>
+            <td align="center" bgcolor="#f97316"
+                style="border-radius:6px;">
+
+                <a href="{{ url }}" target="_blank"
+                   style="display:inline-block;padding:15px 35px;
+                          color:#ffffff;font-size:15px;
+                          font-weight:bold;text-decoration:none;">
+                    VERIFY EMAIL
+                </a>
+
+            </td>
+        </tr>
+    </table>
+
+    <p style="color:#9ca3af;font-size:13px;line-height:22px;">
+        This verification link expires in
+        <strong>24 hours</strong> and can only be used once.
+    </p>
+
+    <p style="color:#6b7280;font-size:13px;">
+        If the button doesn't work, copy and paste this link:
+    </p>
+
+    <p style="font-size:12px;word-break:break-all;">
+        <a href="{{ url }}" style="color:#f97316;">
+            {{ url }}
+        </a>
+    </p>
+
+    <p style="margin-top:25px;color:#9ca3af;font-size:12px;">
+        If you didn't create an account, you can safely ignore
+        this email.
+    </p>
+
+</div>
+
+{% endblock %}
+
+
