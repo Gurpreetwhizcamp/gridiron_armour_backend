@@ -1,28 +1,27 @@
-import logging
+from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.api.v1.router import api_router
-from app.core.config import settings
-from app.core.errors import install_error_handlers
-from app.services import storage
+from app.config import settings
+from app.errors import register_error_handlers
+from app.routers import auth, grades, profile, roles, roster, sports, store, teams, uniform_product_types, uniform_types, uniforms, users
 
-logging.basicConfig(level=logging.INFO)
-storage.ensure_dirs()
+app = FastAPI(title="GIA Auth API")
+register_error_handlers(app)
+app.include_router(auth.router)
+app.include_router(profile.router)
+app.include_router(users.router)
+app.include_router(roles.router)
+app.include_router(teams.router)
+app.include_router(teams.players_router)
+app.include_router(roster.router)
+app.include_router(sports.router)
+app.include_router(grades.router)
+app.include_router(uniform_types.router)
+app.include_router(uniform_product_types.router)
+app.include_router(uniforms.router)
+app.include_router(store.router)
 
-app = FastAPI(title=settings.APP_NAME, version="1.0.0",
-              description="Admin APIs and Flutter coach mobile APIs. All endpoints are under /api/v1.")
-app.add_middleware(CORSMiddleware, allow_origins=settings.CORS_ORIGINS, allow_credentials=True,
-                   allow_methods=["*"], allow_headers=["*"])
-install_error_handlers(app)
-app.include_router(api_router, prefix="/api/v1")
-
-# Only PRODUCT images are public. Uniform PNG/JSON are private and served by authenticated endpoints.
-app.mount("/media/products", StaticFiles(directory=storage.ROOT / "products"), name="product-media")
-
-
-@app.get("/health", tags=["Health"])
-def health():
-    return {"status": "ok"}
+Path(settings.UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
